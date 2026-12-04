@@ -44,7 +44,7 @@ const questions = [
   },
   {
     question: "What is the last date to register?",
-    answer: "The stated deadline is yet to be decleared",
+    answer: "The last date to register is 10th December 2026.",
   },
   {
     question: "Can we leave the venue during the hackathon?",

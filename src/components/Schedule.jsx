@@ -15,7 +15,7 @@ import bg from "../assets/schedulebg.jpg"
 const CHECKPOINTS = [
     {
         title: "Registrations",
-        date: "5th Nov – 5st Dec",
+        date: "5th Nov – 10th Dec",
         icon: "📜",
         blurb: "Register your team and claim your spot in the mine.",
         time: "Online · All day",
@@ -27,7 +27,7 @@ const CHECKPOINTS = [
     },
     {
         title: "Abstract Submission",
-        date: "10th Nov – 5st Dec",
+        date: "10th Nov – 10th Dec",
         icon: "🔦",
         blurb: "Submit your idea and the problem it solves.",
         time: "Deadline · 11:59 PM",
@@ -39,10 +39,10 @@ const CHECKPOINTS = [
     },
     {
         title: "shortlisted Results",
-        date: "5th Dec",
+        date: "TBA",
         icon: "⚖️",
         blurb: "Our panel reviews every idea and picks the finalists.",
-        time: "Results · 5th Dec, 6:00 PM",
+        time: "Results · To be announced",
         details: [
             "Scored on impact, feasibility and originality",
             "Shortlisted teams get an email",
