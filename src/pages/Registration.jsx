@@ -1071,13 +1071,16 @@ function Register() {
         return;
       }
 
+      const genderLabel = (g) =>
+        g === "F" ? "Female" : g === "M" ? "Male" : "Other";
+
       // Build players array for PublicTeamRegistrationRequest
       const players = [
         {
           name: formData.leadName.trim(),
           email: formData.leadEmail.trim(),
           phone: formData.leadMobile.trim(),
-          gender: formData.leadGender,
+          gender: genderLabel(formData.leadGender),
           pwd: formData.leadPwd === "yes",
           is_leader: true,
         },
@@ -1085,7 +1088,7 @@ function Register() {
           name: formData.m1Name.trim(),
           email: formData.m1Email.trim(),
           phone: formData.m1Mobile.trim(),
-          gender: formData.m1Gender,
+          gender: genderLabel(formData.m1Gender),
           pwd: formData.m1Pwd === "yes",
           is_leader: false,
         },
@@ -1093,7 +1096,7 @@ function Register() {
           name: formData.m2Name.trim(),
           email: formData.m2Email.trim(),
           phone: formData.m2Mobile.trim(),
-          gender: formData.m2Gender,
+          gender: genderLabel(formData.m2Gender),
           pwd: formData.m2Pwd === "yes",
           is_leader: false,
         },
@@ -1104,7 +1107,7 @@ function Register() {
           name: formData.m3Name.trim(),
           email: formData.m3Email.trim(),
           phone: formData.m3Mobile.trim(),
-          gender: formData.m3Gender,
+          gender: genderLabel(formData.m3Gender),
           pwd: formData.m3Pwd === "yes",
           is_leader: false,
         });
