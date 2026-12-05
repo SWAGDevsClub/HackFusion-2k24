@@ -276,6 +276,13 @@ const normGender = (g) => {
     return "O";
 };
 
+const MEMBER_PREFIX_MAP = {
+    lead: "lead",
+    member1: "m1",
+    member2: "m2",
+    member3: "m3",
+};
+
 export const SWAG_IMAGE_BASE_URL = "https://swagserver.co.in/hackfusion/uploads/images/";
 
 export const getProfileImageUrl = (src) => {
@@ -879,7 +886,6 @@ function Dashboard() {
                 leadGender: normGender(getPlayerProp(leadPlayer, "gender")),
                 leadPwd: (leadPlayer?.pwd === true || leadPlayer?.pwd === "yes" || leadPlayer?.is_pwd === true) ? "yes" : "no",
                 leadProfilePic: getProfileImageUrl(
-                    team.team_profile_pic ||
                     getPlayerProp(leadPlayer, "profile_url", "profile_pic", "profile_picture", "image_url", "image") ||
                     ""
                 ),
@@ -1067,34 +1073,32 @@ function Dashboard() {
                 );
                 showPopup("Abstract & PPT link updated successfully!", "SAVED", "success");
                 toggleEditMode(section);
-            } else if (["lead", "member1", "member2", "member3"].includes(section)) {
-                const prefixMap = {
-                    lead: "lead",
-                    member1: "m1",
-                    member2: "m2",
-                    member3: "m3",
-                };
-                const prefix = prefixMap[section];
+            } else if (MEMBER_PREFIX_MAP[section]) {
+                const prefix = MEMBER_PREFIX_MAP[section];
                 const memberUserId = teamData[`${prefix}Id`];
-                if (memberUserId) {
-                    await axios.patch(
-                        `${BASE_URL}/teams/${teamData.teamId}`,
-                        {
-                            members: [
-                                {
-                                    user_id: memberUserId,
-                                    name: teamData[`${prefix}Name`],
-                                    email: teamData[`${prefix}Email`],
-                                    phone: teamData[`${prefix}Mobile`],
-                                    gender: genderText(teamData[`${prefix}Gender`]),
-                                    pwd: teamData[`${prefix}Pwd`] === "yes",
-                                },
-                            ],
-                        },
-                        { headers: authHeader }
-                    );
-                    showPopup("Member details updated successfully!", "SAVED", "success");
+                if (!memberUserId) {
+                    showPopup("Unable to identify this team member. Please refresh and try again.", "UPDATE FAILED", "error");
+                    return;
                 }
+                const emailValue = teamData[`${prefix}Email`]?.trim();
+                const mobileValue = teamData[`${prefix}Mobile`]?.trim();
+                await axios.patch(
+                    `${BASE_URL}/teams/${teamData.teamId}`,
+                    {
+                        members: [
+                            {
+                                user_id: memberUserId,
+                                name: teamData[`${prefix}Name`],
+                                ...(emailValue ? { email: emailValue } : {}),
+                                phone: mobileValue || null,
+                                gender: genderText(teamData[`${prefix}Gender`]),
+                                pwd: teamData[`${prefix}Pwd`] === "yes",
+                            },
+                        ],
+                    },
+                    { headers: authHeader }
+                );
+                showPopup("Member details updated successfully!", "SAVED", "success");
                 toggleEditMode(section);
             } else {
                 toggleEditMode(section);
@@ -1445,13 +1449,20 @@ function Dashboard() {
                 return;
             }
 
+            const prefix = MEMBER_PREFIX_MAP[memberType];
+            const memberUserId = prefix ? teamData?.[`${prefix}Id`] : "";
+            if (!memberUserId || !teamData?.teamId) {
+                showPopup("Unable to identify this team member. Please refresh and try again.", "UPLOAD FAILED", "error");
+                return;
+            }
+
             setIsUploadingImage(true);
 
             // 1. Crop to square (outputting WebP format blob)
             const croppedBlob = await cropImageToSquare(imageSrc, memberType);
 
             // 2. Upload to SwagServer endpoint: POST https://swagserver.co.in/hackfusion/upload_image.php
-            const uploadResult = await uploadToSwagServer(croppedBlob, `${memberType}_profile.webp`);
+            const uploadResult = await uploadToSwagServer(croppedBlob, `${memberType}_${memberUserId}.webp`);
 
             if (!uploadResult) {
                 throw new Error("Did not receive a valid image response from SwagServer");
@@ -1467,12 +1478,16 @@ function Dashboard() {
                     ? uploadResult.imageUrl
                     : `${SWAG_IMAGE_BASE_URL}${fileName}`;
 
-            // 3. Store the image filename in beeserver.online using POST /users/me/profile-picture
-            // Send only the bare filename (without the SwagServer URL prefix) per API expectation
-            await axios.post(
-                `${BASE_URL}/users/me/profile-picture`,
+            // 3. Persist profile_url for this specific team member via PATCH /teams/{team_id}
+            await axios.patch(
+                `${BASE_URL}/teams/${teamData.teamId}`,
                 {
-                    profile_url: fileName,
+                    members: [
+                        {
+                            user_id: memberUserId,
+                            profile_url: fileName,
+                        },
+                    ],
                 },
                 {
                     headers: {
@@ -1482,21 +1497,12 @@ function Dashboard() {
                 }
             );
 
-            // 4. Update local state with the newly uploaded image
-            const profilePicKey =
-                memberType === "lead"
-                    ? "leadProfilePic"
-                    : memberType === "member1"
-                        ? "m1ProfilePic"
-                        : memberType === "member2"
-                            ? "m2ProfilePic"
-                            : "m3ProfilePic";
+            // 4. Update local state only for this specific member
+            const profilePicKey = `${prefix}ProfilePic`;
 
             setTeamData((prev) => ({
                 ...prev,
                 [profilePicKey]: imageUrl,
-                teamLogo: memberType === "lead" ? imageUrl : prev.teamLogo,
-                ...(memberType === "lead" ? { leadProfilePic: imageUrl } : {}),
             }));
 
             setSelectedImages((prev) => ({
@@ -1513,6 +1519,10 @@ function Dashboard() {
                 ...prev,
                 [memberType]: false,
             }));
+
+            if (fileInputRefs[memberType]?.current) {
+                fileInputRefs[memberType].current.value = "";
+            }
 
             showPopup("Profile picture updated successfully!", "SUCCESS", "success");
         } catch (error) {
@@ -1591,6 +1601,7 @@ function Dashboard() {
                         <img src={selectedImage} alt={name} />
                     ) : finalPicUrl ? (
                         <img
+                            key={finalPicUrl}
                             src={finalPicUrl}
                             alt={name}
                             onError={(e) => {
