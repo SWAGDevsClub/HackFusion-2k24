@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
   FaInstagram,
   FaLinkedinIn,
@@ -33,9 +34,9 @@ const SOCIALS = [
 ];
 
 const QUICK_LINKS = [
-  { label: "HOME", href: "#home", Icon: FaHouse },
-  { label: "CONTACT", href: "#contact", Icon: FaEnvelope },
-  { label: "FAQ", href: "#faq", Icon: FaCircleQuestion },
+  { label: "HOME", to: "/", Icon: FaHouse },
+  { label: "CONTACT", to: "/contact", Icon: FaEnvelope },
+  { label: "FAQ", to: "/faq", Icon: FaCircleQuestion },
 ];
 
 const PIXEL_FONT = "font-['Press_Start_2P',monospace]";
@@ -427,15 +428,30 @@ function SocialLinks() {
 }
 
 function QuickLinks() {
+  const { pathname } = useLocation();
+
+  const handleLinkClick = (to) => {
+    const isCurrentRoute =
+      pathname === to || (to === "/" && pathname === "/home");
+    if (!isCurrentRoute) return;
+
+    if (window.lenis?.scrollTo) {
+      window.lenis.scrollTo(0, { duration: 1.0, force: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <nav aria-label="Footer quick links" className="flex flex-col gap-3">
       <SectionHeading>QUICK LINKS</SectionHeading>
 
       <ul className="flex flex-col gap-2 sm:gap-2.5">
-        {QUICK_LINKS.map(({ label, href, Icon }) => (
+        {QUICK_LINKS.map(({ label, to, Icon }) => (
           <li key={label}>
-            <a
-              href={href}
+            <Link
+              to={to}
+              onClick={() => handleLinkClick(to)}
               className={`
                 group inline-flex items-center gap-3
                 ${PIXEL_FONT}
@@ -461,7 +477,7 @@ function QuickLinks() {
               </span>
 
               {label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

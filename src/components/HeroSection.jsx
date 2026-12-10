@@ -7,7 +7,7 @@ import Countdown from "../components/Countdown"
 import ScrollFrames from "./ScrollFrames"
 import ShinyText from "../animations/ShinyText"
 
-const REGISTRATION_OPEN = true
+const REGISTRATION_OPEN = false
 const REGISTRATION_DEADLINE_TEXT = "Last date to register: 10th December"
 const REGISTER_PATH = "/register"
 const PROBLEM_STATEMENT_PATH = "/problem-statement"
