@@ -23,6 +23,7 @@ import parchmentSmall from "../assets/pageassets-clean/parchment-card-small.webp
 import postsPair from "../assets/pageassets-clean/posts-wooden-pair.webp";
 import woodPlank from "../assets/pageassets-clean/plank-panel-wood-spare.webp";
 import lanternHanging from "../assets/pageassets-clean/lantern-hanging.webp"; // eslint-disable-line no-unused-vars
+import Footer from "../components/Footer";
 
 import Navbar from "../components/Navbar";
 
@@ -419,20 +420,13 @@ function Contact() {
   }, []);
 
   // page-level tweaks that must not leak to other routes:
-  // dark <html> background (no white flash) + no scrolling on desktop
+  // dark <html> background (no white flash)
   useEffect(() => {
     const html = document.documentElement;
     const prevBg = html.style.backgroundColor;
-    const scrollbarClasses = [
-      "min-[701px]:[scrollbar-width:none]",
-      "min-[701px]:[&::-webkit-scrollbar]:hidden",
-      "min-[701px]:overflow-hidden",
-    ];
     html.style.backgroundColor = "#1d1530";
-    html.classList.add(...scrollbarClasses);
     return () => {
       html.style.backgroundColor = prevBg;
-      html.classList.remove(...scrollbarClasses);
     };
   }, []);
 
@@ -451,8 +445,7 @@ function Contact() {
     <div
       className={cx(
         "relative isolate flex min-h-[100dvh] w-full flex-col overflow-x-clip",
-        // desktop: one single page, exactly the screen height, never scrolls
-        "min-[701px]:h-[100dvh] min-[701px]:min-h-0 min-[701px]:overflow-hidden",
+        "min-[701px]:min-h-[100dvh]",
         "bg-cover bg-no-repeat bg-[#3a1d1a] [background-position:70%_center]",
         "min-[701px]:bg-[#1d1530] min-[701px]:[background-position:center_58%]",
         "text-[#3b2414]",
@@ -1034,6 +1027,7 @@ function Contact() {
       </main>
 
     </div>
+    <Footer/>
     </>
 
   );

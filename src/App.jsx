@@ -6,7 +6,7 @@ const Faq = lazy(() => import("./pages/Faq"));
 const Sponsors = lazy(() => import("./pages/Sponsors"));
 import ProblemStatement from "./pages/ProblemStatement";
 import SplashGate from "./components/SplashGate";
-import Register from "./pages/Registration";
+import RegistrationsClosed from "./pages/Registrations";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ResetPassword from "./pages/ResetPassword";
@@ -30,7 +30,7 @@ function App() {
               <Route path="/faq" element={<Faq />} />
               <Route path="/sponsors" element={<Sponsors />} />
               <Route path="/problem-statement" element={<ProblemStatement />} />
-              <Route path="/register" element={<Register />} />
+              <Route path="/register" element={<RegistrationsClosed />} />
               <Route path="/login" element={<Login />} />
               <Route path="/dashboard" element={<Dashboard/>} />
               <Route path="/reset-password" element={<ResetPassword />} />
