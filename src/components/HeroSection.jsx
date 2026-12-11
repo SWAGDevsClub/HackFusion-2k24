@@ -330,9 +330,8 @@ export default function HeroSection() {
                             <McButton
                                 to={REGISTER_PATH}
                                 color={REGISTRATION_OPEN ? "#4f9a2f" : "#7d7d7d"}
-                                disabled={!REGISTRATION_OPEN ? true : false}
                                 delay={0.4}
-                                hint="Join the hackathon!"
+                                hint={REGISTRATION_OPEN ? "Join the hackathon!" : "View status & refund info"}
                             >
                                 {REGISTRATION_OPEN ? "Register Now" : "Registration Closed"}
                             </McButton>

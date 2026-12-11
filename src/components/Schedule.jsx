@@ -10,7 +10,7 @@ import {
 import bg from "../assets/schedulebg.jpg"
 
 /* ------------------------------------------------------------------ */
-/*  DEMO CONTENT — edit this array, nothing else needs to change       */
+/*  EVENT TIMELINE — HackFusion 4                                      */
 /* ------------------------------------------------------------------ */
 const CHECKPOINTS = [
     {
@@ -50,27 +50,53 @@ const CHECKPOINTS = [
         ],
     },
     {
-        title: "Hacking Begins",
-        date: "29th Dec · 10:00 AM",
-        icon: "⛏️",
-        blurb: "36 hours on campus. Build, break, ship.",
-        time: "SGGSIE&T Campus",
+        title: "Arrival",
+        date: "28th Dec · Night",
+        icon: "⛺",
+        blurb: "Teams arrive at the venue during the night.",
+        time: "Night Arrival · Venue Check-in",
         details: [
-            "Mentors available all time",
-            "Food and refreshments provided",
-            // "Mid-way check-in at 10:00 PM",
+            "Teams may begin arriving during the night",
+            "Volunteers provide initial instructions & assistance",
         ],
     },
     {
-        title: "Demo & Results",
-        date: "31st Dec · 5:00 PM",
-        icon: "💎",
-        blurb: "Pitch to the judges and find out who wins.",
-        time: "5 min pitch + 3 min Q&A",
+        title: "Inauguration & Hackathon Begins",
+        date: "29th Dec · 6:00 PM",
+        icon: "⛏️",
+        blurb: "Inauguration at 6 PM; 36-hour timer starts at 9 PM.",
+        time: "Arrivals until 6:00 PM · Start 9:00 PM",
         details: [
-            "Live demo in front of the judges",
-            "Prize distribution at 4:00 PM",
-            "Certificates for every participant",
+            "Until 6:00 PM: Team arrivals & registration continue",
+            "6:00 PM: Inauguration, problem statement & guidelines",
+            "9:00 PM: Official 36-hour hackathon timer begins",
+            "Dinner provided & night-time dances and games",
+        ],
+    },
+    {
+        title: "Development & Round 2",
+        date: "30th Dec · All Day",
+        icon: "🛠️",
+        blurb: "Full-day build sprint, Round 2 & mentor guidance.",
+        time: "Round 2 · Late Morning / Afternoon",
+        details: [
+            "Late morning / afternoon: Round 2 evaluation checkpoint",
+            "Mentors guide teams during evaluation & build sprint",
+            "Complimentary breakfast, lunch & dinner provided",
+            "Night-time recreational activities (dances & games)",
+        ],
+    },
+    {
+        title: "Final Judging & Closing",
+        date: "31st Dec · 9:00 AM",
+        icon: "💎",
+        blurb: "Timer ends 9 AM; prizes 4 PM & closing at 7:30 PM.",
+        time: "Ends 9:00 AM · Closing 7:30 PM",
+        details: [
+            "9:00 AM: Hackathon timer ends & final round judging",
+            "Complimentary breakfast and lunch provided",
+            "4:00 PM: Prize distribution & winners announced",
+            "7:30 PM: Official end of HackFusion 4 & closing",
         ],
     },
 ];
@@ -328,7 +354,10 @@ export default function Schedule() {
                     Schedule
                 </h2>
                 <p className="mx-auto mt-5 max-w-md text-sm text-[#d8c79a] sm:text-base">
-                    Ride the rail down the mine. Five checkpoints stand between you and the grand prize.
+                    Ride the rail down the mine. Seven checkpoints stand between you and the grand prize.
+                </p>
+                <p className="mx-auto mt-3 max-w-2xl font-['Press_Start_2P'] text-[8px] leading-5 text-[#f5c542]/90 sm:text-[9px]">
+                    36-HOUR HACKATHON · 29–31 DEC 2026 · INAUGURATION 29 DEC 6:00 PM · START 9:00 PM · ENDS 31 DEC 9:00 AM
                 </p>
             </div>
 
@@ -368,6 +397,10 @@ export default function Schedule() {
                     </ol>
                 </div>
             </div>
+
+            <p className="relative mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-[#d8c79a]/80 sm:text-sm">
+                Six complimentary meals provided (29 Dec dinner; 30 Dec breakfast, lunch &amp; dinner; 31 Dec breakfast &amp; lunch). Hostel mess (paid) &amp; outside food options available. Exact judging timings will be communicated by the organisers.
+            </p>
 
             {/* HUD (sticks to the bottom while the section is on screen) */}
             <div className="sticky bottom-3 z-30 mx-auto mt-10 max-w-5xl">
